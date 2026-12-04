@@ -131,6 +131,13 @@ The draft appears in the Gmail account that was signed in, with the zip attached
 
 The **Leave application** tab fills the WFC leave form: employee name, type (annual / sick / unpaid / personal / other, ticked on the form), reason, from / to dates, signature and date signed. The balance boxes stay blank for the office. It makes `WFC - OCT Leave form (6Nov).xlsx` and `.pdf` (month = month signed, date = first day of leave) and prepares an email subject `Leave application - 6 Nov 2026`. For sick leave, drop or paste the **medical certificate (MC)** photo or PDF: the dates, "Sick" and the diagnosis are filled in from it (amber, check them), and the MC is saved and emailed with the leave form. A photo held **sideways or upside down** is turned until the title "Medical Certificate" is found (this takes 20-30 seconds); **only the days after "From ... To" count** (the date the MC was given, usually in a corner, is not a day off: two one-day MCs given on the 19th for the 19th and the 20th make a leave from the 19th to the 20th, and each certificate shows only its own day; "resume duties from" and "re-examined on" dates are ignored); the title is matched loosely (one misread letter is fine) and so are phrases only an MC has ("unfit for the proper performance", "Not valid in court"). If the "Diagnosis:" label is lost, a common complaint standing on its own line (headache, fever, flu...) is used. Test: `node tests/mc.test.js` (the fixture has the name and IC number removed: this repo is public). Saving a leave form always adds its dates to the expense claim's days off (no tick box: leave days are never claimed for toll).
 
+## Name cards
+
+The **Name cards** tab (`js/cards.js`, `css/cards.css`) scans a name card by camera, file, drop or Ctrl+V (with an optional back side), lets the person correct what was read, books a meeting, and prepares a short introduction to send by WhatsApp or email (the person presses Send there). It lists appointments and contacts, adds a meeting to Google Calendar or the phone calendar, alerts 1 hour before while Flow is open, and exports contacts as CSV or vCard. Test: `node tests/cards.test.js`.
+
+- **Stored on this device only:** contacts and card photos in IndexedDB `cards-db`, listed per signed-in email (ones saved without signing in show to whoever uses that browser); the person's name, title and introduction in `cards-me:<email>`; alerts already shown in `cards-notified`. There is no cloud copy: clearing the browser's data removes them, so export now and then.
+- **Sent out:** the card photo goes to Claude to be read, through `PlanB.send` (the person's own key if saved, otherwise the company connection, which shares its daily limit with the receipt scanner). Claude's answer is also remembered by `js/planb.js` in `wfc-claude-answers` on this device (the last 120 answers), and deleting a contact does not remove it from there. With no connection the details are typed by hand.
+
 ## Where files are saved
 
 The first time you press Save my claim, the browser asks you to pick a folder on this PC (Chrome or Edge). That choice is remembered **on this PC only**, so each colleague picks their own.
@@ -172,6 +179,7 @@ js/outlook.js       Microsoft sign-in and the one-click Outlook draft with the z
 js/auth.js          who signed in on the login page (this tab only)
 auth-redirect.html  finishes the Microsoft sign-in popup
 js/accounts.js      sends a saved claim to the accountant's dashboard inbox (optional)
+js/cards.js         the Name cards tab (styles in css/cards.css)
 js/folder.js        remembered save folder (File System Access API)
 assets/             base claim form (from the October form) and logo, embedded as data
 vendor/             pdf.js, JSZip, jsPDF, MSAL.js (bundled, no internet needed)

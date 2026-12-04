@@ -16,6 +16,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="css/style.css?v=148">
+<link rel="stylesheet" href="css/cards.css?v=149">
 </head>
 <body class="locked">
 <header class="top" id="top">
@@ -27,6 +28,7 @@
     <nav class="mainnav" role="tablist" aria-label="Sections">
       <button class="tab on" id="tabClaim" type="button" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span class="long">Expense claim</span><span class="short">Expenses</span></button>
       <button class="tab" id="tabLeave" type="button" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="long">Leave application</span><span class="short">Leave</span></button>
+      <button class="tab" id="tabCards" type="button" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.8-2.2 5.2-2.2 6 0M14 10h4M14 14h4"/></svg><span class="long">Name cards</span><span class="short">Cards</span></button>
     </nav>
     <div class="topbtns">
       <button class="iconbtn" id="btnSnap" type="button" title="Snap a receipt" aria-label="Snap a receipt" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.2-1.8A1.5 1.5 0 0 1 10.5 3.5h3a1.5 1.5 0 0 1 1.2.7L15.9 6h1.6A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.3" r="3.4"/></svg></button>
@@ -209,6 +211,8 @@
       <div class="pack" id="lPack" hidden></div>
     </section>
   </div>
+
+  <div class="view" id="viewCards" hidden></div>
 </main>
 
 <dialog class="sheet" id="snapDlg" aria-labelledby="snapTitle">
@@ -301,6 +305,7 @@
 <script defer src="js/draft.js?v=148"></script>
 <script defer src="js/planb.js?v=148"></script>
 <script defer src="js/aipanel.js?v=148"></script>
-<script defer src="js/app.js?v=148"></script>
+<script defer src="js/cards.js?v=149"></script>
+<script defer src="js/app.js?v=149"></script>
 </body>
 </html>

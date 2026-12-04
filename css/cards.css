@@ -1,0 +1,58 @@
+/* Flow: the Name cards tab. Colours, cards, fields and buttons come from style.css; only what that file does not have is here (all prefixed cd-). */
+#viewCards .card h2 { overflow-wrap: anywhere; }
+.cd-sub { margin: -18px 0 20px; }
+.cd-h3 { margin: 26px 0 12px; font-size: 14.5px; font-weight: 650; }
+.cd-back { justify-self: start; margin-bottom: -8px; }
+
+.cd-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; }
+#cdAdd .cd-actions { margin-top: 0; }
+.cd-actions button.primary, .cd-actions button.ghost, .cd-btn { min-height: 44px; }
+.cd-btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 18px; border-radius: 10px; border: 1px solid transparent; font-weight: 600; text-decoration: none; }
+.cd-btn.primary { background: var(--blue); color: #fff; }
+.cd-btn.primary:hover { background: var(--blue-d); }
+.cd-btn.ghost { background: #fff; border-color: var(--line-2); color: var(--ink); }
+.cd-btn:focus-visible { outline: none; box-shadow: var(--ring); }
+.cd-btn:not([href]) { opacity: .6; }
+#cdAdd.cd-over { background: var(--blue-100); }
+#cdAdd .note { margin: 0 0 16px; }
+
+.cd-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 20px; margin-top: 18px; }
+.cd-form .cd-wide { grid-column: 1 / -1; }
+.cd-form .cd-actions { margin-top: 0; }
+#viewCards input[type=time], #viewCards input[type=search] { width: 100%; min-width: 0; padding: 11px 14px; color: var(--ink); background: #fff; border: 1px solid var(--line-2); border-radius: 10px; font: inherit; }
+#viewCards input[type=time]:focus, #viewCards input[type=search]:focus { outline: none; border-color: var(--blue); box-shadow: var(--ring); }
+
+.cd-chips { display: flex; gap: 8px; overflow-x: auto; padding: 3px; }
+.cd-chips button { flex: none; display: grid; justify-items: center; min-width: 78px; padding: 8px 12px; line-height: 1.3; }
+.cd-chips small { font-size: 11.5px; font-weight: 500; color: var(--muted); }
+.cd-chips button.cd-on { background: var(--blue-100); border-color: var(--blue); color: var(--blue-d); }
+#cdTimes small:empty { display: none; }
+
+.cd-list { display: grid; gap: 8px; margin-top: 12px; }
+.cd-row { display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px 14px; text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); font-weight: 400; }
+.cd-row:hover { background: var(--blue-50); border-color: var(--blue-100); }
+.cd-who { flex: 1; min-width: 0; display: grid; line-height: 1.35; }
+.cd-who b, .cd-who span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cd-who span { font-size: 13.5px; color: var(--muted); }
+.cd-who .status { justify-self: start; margin-top: 4px; font-size: 12.5px; }
+.cd-when { flex: none; min-width: 84px; display: grid; font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+.cd-when b { font-size: 14.5px; color: var(--blue); }
+.cd-initials { flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--blue-100); color: var(--blue); font-weight: 700; font-size: 13px; }
+
+.cd-photos { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0 8px; }
+.cd-photos img { max-width: min(100%, 360px); max-height: 240px; border-radius: 12px; border: 1px solid var(--line); }
+.cd-lines { display: grid; gap: 4px; margin: 0 0 12px; }
+.cd-lines a { color: var(--blue); font-weight: 600; overflow-wrap: anywhere; }
+.cd-notes { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--muted); }
+button.link.cd-del { color: var(--bad); padding-left: 0; }
+
+.cd-spin { width: 34px; height: 34px; margin: 10px auto; border-radius: 50%; border: 3px solid var(--blue-100); border-top-color: var(--blue); animation: cd-turn .8s linear infinite; }
+@keyframes cd-turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .cd-spin { animation-duration: 3s; } }
+
+@media (max-width: 480px) {
+  .cd-form { grid-template-columns: minmax(0, 1fr); }
+  .cd-actions button.primary, .cd-actions button.ghost, .cd-btn { width: 100%; }
+  .cd-sub { margin-top: -16px; }
+}
+@media (hover: none) and (pointer: coarse) { .cd-desk { display: none; } }

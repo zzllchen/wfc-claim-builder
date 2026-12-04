@@ -1313,7 +1313,8 @@
       const files = Array.from((e.clipboardData && e.clipboardData.files) || []);
       if (!files.length) return;
       e.preventDefault();
-      if ($('#viewLeave').hidden) routeFiles(files); else attachMc(files);     // the leave tab takes MCs
+      if (!$('#viewCards').hidden) { if (window.Cards) Cards.addFiles(files); }
+      else if ($('#viewLeave').hidden) routeFiles(files); else attachMc(files);     // the leave tab takes MCs
     });
     // the MC box on the leave tab
     const mcZone = $('#dropMc'), mcInput = $('#fileMc');
@@ -1671,12 +1672,13 @@
     $('#viewClaim').hidden = v !== 'claim';
     $('#stepper').hidden = v !== 'claim';           // the 1-2-3-4 bar belongs to the claim only
     $('#viewLeave').hidden = v !== 'leave';
-    $('#tabClaim').classList.toggle('on', v === 'claim');
-    $('#tabLeave').classList.toggle('on', v === 'leave');
-    $('#tabClaim').setAttribute('aria-selected', String(v === 'claim'));
-    $('#tabLeave').setAttribute('aria-selected', String(v === 'leave'));
+    $('#viewCards').hidden = v !== 'cards';
+    [['#tabClaim', 'claim'], ['#tabLeave', 'leave'], ['#tabCards', 'cards']].forEach(([id, k]) => {
+      $(id).classList.toggle('on', v === k); $(id).setAttribute('aria-selected', String(v === k));
+    });
     if (v === 'leave') { syncLeaveDefaults(); markNeededLeave(); }
-    else { applyUser(); $('#toEmail').value = cfg.toEmail; renderSteps(); }
+    else if (v === 'claim') { applyUser(); $('#toEmail').value = cfg.toEmail; renderSteps(); }
+    else if (window.Cards) Cards.show();
   }
 
   /* ---------- email panel ---------- */
@@ -2285,6 +2287,7 @@
     $('#lBuild').addEventListener('click', buildLeave);
     $('#tabClaim').addEventListener('click', () => showView('claim'));
     $('#tabLeave').addEventListener('click', () => showView('leave'));
+    $('#tabCards').addEventListener('click', () => showView('cards'));
     $('#viewLeave').addEventListener('input', markNeededLeave);
     $('#viewLeave').addEventListener('change', markNeededLeave);
 
