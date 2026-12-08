@@ -1,0 +1,23 @@
+name: Tests
+
+# Runs every test on each pull request and each push to main. It only checks; it never publishes anything.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Run every test
+        run: |
+          set -e
+          for f in tests/*.test.js; do echo "== $f"; node "$f"; done

@@ -4,6 +4,8 @@ Read this first, and give it to your AI coding assistant if you use one. You can
 
 **This site is live.** Whatever you push to `main` is on colleagues' phones within about a minute, with no review step. Test before you push.
 
+Try changes on the test site first: see RELEASING.md.
+
 ## How to work
 
 1. First time: `git clone https://github.com/zzllchen/wfc-claim-builder.git`
